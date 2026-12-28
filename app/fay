@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Abre a FAY, ou fala com a que está aberta: fay --acao=voz começa a ouvir (e, de novo, envia); fay --acao=gravar grava a tela; fay --acao=treino entra no modo treino.
+# É o que o menu e os atalhos do COSMIC chamam.
+raiz="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+# Aberta pelo menu, a FAY não herda o PATH do terminal, e o Claude mora aqui.
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
+unset ELECTRON_RUN_AS_NODE
+modo=()
+# A hora do toque: a janela conta três toques seguidos, e o Electron demora a chegar lá.
+case " $* " in *" --acao=voz "*) set -- "$@" "--hora=$(date +%s%3N)";; esac
+# No Wayland a janela não escolhe o lugar nem fica por cima, e o anel da voz precisa dos dois. Pelo XWayland ele consegue.
+# Para experimentar sem: FAY_WAYLAND=1 fay
+if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -n "${DISPLAY:-}" ] && [ -z "${FAY_WAYLAND:-}" ]; then modo=(--ozone-platform=x11); fi
+exec "$raiz/node_modules/electron/dist/electron" "$raiz" "${modo[@]}" "$@"

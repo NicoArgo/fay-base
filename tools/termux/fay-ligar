@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/sh
+# Deixa o celular alcançável pela FAY. Roda ao ligar o aparelho, a cada 15 min e ao abrir o Termux; repetir não atrapalha.
+# O PATH vai escrito porque o agendador do Android não passa pelo perfil do shell.
+export PATH=/data/data/com.termux/files/usr/bin:$PATH
+termux-wake-lock >/dev/null 2>&1
+pgrep -x sshd >/dev/null 2>&1 || sshd
+date '+%F %T' > "$HOME/.cache/fay-ligar"

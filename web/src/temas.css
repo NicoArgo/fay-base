@@ -1,0 +1,321 @@
+/* Paletas copiadas do Covil em 22/12/2026.
+   Lá é a origem: paleta nova nasce lá, com o contraste medido, e se copia para cá. */
+/* ESCALAS: texto, raio e movimento (relatorio de UX de 08/12/2026, U2 e U4).
+   Antes eram 19 tamanhos de fonte e 16 raios soltos; agora toda regra usa um
+   passo daqui (tools/escalas-css.py fez a troca). Movimento pela regra do
+   protocolo de UX: peca pequena 100 ms, media 200, grande 300, nada acima de
+   500 fora o esmaecer de cor. */
+:root {
+  --texto-1: 11px;
+  --texto-2: 12px;
+  --texto-3: 13px;
+  --texto-4: 14px;
+  --texto-5: 16px;
+  --texto-6: 18px;
+  --texto-7: 20px;
+  --texto-8: 24px;
+  --texto-9: 30px;
+
+  /* Espaco (padding, margin, gap): passos de 2 ate 16, depois 20 a 48.
+     Antes eram 30 valores soltos (vistoria UX pelo protocolo, V6). Fora da
+     escala, de proposito: 1 px de fio, negativos, calc() e 36, 44 e 50 px
+     (geometria: coluna do avatar, faixa do cabecalho, topo do meu cartao). */
+  --esp-1: 2px;
+  --esp-2: 4px;
+  --esp-3: 6px;
+  --esp-4: 8px;
+  --esp-5: 10px;
+  --esp-6: 12px;
+  --esp-7: 14px;
+  --esp-8: 16px;
+  --esp-9: 20px;
+  --esp-10: 24px;
+  --esp-11: 32px;
+  --esp-12: 40px;
+  --esp-13: 48px;
+
+  --raio-p: 4px;
+  --raio-m: 8px;
+  --raio-g: 12px;
+  --raio-gg: 16px;
+  --raio-pilula: 999px;
+
+  --mov-rapido: 100ms;
+  --mov-medio: 200ms;
+  --mov-lento: 300ms;
+  --mov-esmaecer: 600ms;
+  --curva-saida: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Passa uns 4% e volta: so onde algo nasce ou assenta. */
+  --curva-salto: cubic-bezier(0.3, 1.3, 0.5, 1);
+  /* Toda animacao continua (infinite) leva var(--laco): em segundo plano ela
+     para, e a placa de video fica para o jogo (segundoPlano.ts; o
+     designSystem.test.ts cobra). */
+  --laco: running;
+
+  /* CAMADAS (vistoria de UI de 15/12/2026, A1 e M1). De baixo para cima. De 0
+     a 9 e ordem local dentro de um componente e fica em numero; daqui para
+     cima, so token (o designSystem.test.ts cobra). O aviso de chamada fica
+     acima de janela, menu e recado: estava em 60, atras da janela (80), e
+     a ligacao chegava escondida. A mesa em tela cheia fica abaixo do veu:
+     estava em 140, por cima de menu, cartao e recados. */
+  /* BOTAO DE ICONE: tres tamanhos (vistoria de UI de 15/12/2026, M6: eram nove,
+     de 24x24 a 44x40). Um contexto escolhe com --tam-botao: var(--botao-p),
+     nunca com width e height (o designSystem.test.ts cobra). No toque, todos
+     tem 44 px pela regra de (pointer: coarse). */
+  --botao-p: 24px;
+  --botao-m: 30px;
+  --botao-g: 36px;
+
+  --z-flutuante: 20;
+  --z-mini: 50;
+  --z-gaveta-veu: 65;
+  --z-gaveta: 70;
+  --z-mesa-cheia: 75;
+  --z-veu: 79;
+  --z-janela: 80;
+  --z-cartao: 90;
+  --z-menu: 92;
+  --z-recados: 95;
+  --z-soltar: 150;
+  --z-ampliado: 200;
+  --z-aviso: 300;
+  --z-abertura: 1000;
+}
+:root[data-fundo] { --laco: paused; }
+
+
+:root {
+  --ground: #04192a;
+  --surface: #072238;
+  --raised: #0c2c46;
+  --line: #143a57;
+
+  --ink: #e7eff6;
+  --muted: #8ca6bc;
+  /* --faint e texto pequeno (titulos de secao, horas, dicas): em todas as
+     paletas, 4,5:1 ou mais sobre --surface, --ground e --raised. Antes, nove
+     ficavam abaixo, a Argonautas (hoje Marinho) com 3,95 (vistoria UX pelo protocolo, V2). */
+  --faint: #7f94aa;
+
+  --accent: #f78500;        /* laranja da marca: acoes e marcadores */
+  --accent-lit: #ffa23d;    /* o mesmo laranja, legivel em texto pequeno */
+  --accent-ink: #2a1500;    /* texto sobre o laranja */
+  /* Fundo de botao com o mouse em cima. No escuro e o tom claro; no tema
+     claro o tom claro de texto e escuro demais para o texto do botao. */
+  --accent-hover: var(--accent-lit);
+  --blue: #105a95;          /* azul do mascote */
+  --blue-lit: #3d8fd1;
+
+  /* --ok, --bad e --warn tambem viram texto ("NOVAS", avisos, "Voz
+     conectada"): 4,5:1 ou mais sobre --surface, --ground e --raised em todas as
+     paletas, como o --faint (vistoria completa de 11/12/2026, M20). */
+  --ok: #46a883;
+  --bad: #e47063;
+  --warn: #e0a33c;
+  --warn-ink: #1e1400;     /* texto sobre o amarelo de alerta */
+  --ok-ink: #04170f;       /* texto sobre o verde */
+  --line-soft: #0f2f49;
+  --avatar-ink: #e7eff6;
+
+  /* Escolhas da aba Aparencia (src/aparencia/aparencia.ts). Os valores aqui
+     sao os de antes de existir a escolha: sem nada salvo, nada muda. */
+  --chat-fs: 16px;
+  --msg-espaco: 12px;
+
+  /* Iguais em todo tema (vistoria de UX, B5): o veu era azul-escuro com tres
+     opacidades, e o branco sobre perigo e sobre video estava solto no CSS. */
+  --veu: rgba(0, 0, 0, 0.6);
+  --sobre-perigo: #fff;
+  --sobre-imagem: #fff;
+  --fundo-video: #000;
+
+  color-scheme: dark;
+}
+
+/*
+ * Temas. So trocam tokens; nenhuma regra abaixo sabe qual tema esta ativo,
+ * fora o claro (brilho do nome, aba escolhida). O padrao (argonautas) e o
+ * :root acima; os outros sao as paletas da Cantina (08/12/2026).
+ */
+/* temas: inicio (gerado por scripts/gerar-temas.py; mude la, nao aqui)
+ * Contraste contra o pior de --ground, --surface e --raised:
+ *   neon          ink 13,7  muted 7,3  faint 4,6  blue-lit 6,8  accent-lit 11,1  ok 8,9  bad 5,5  warn 7,7  accent-ink 8,6
+ *   original      ink 13,9  muted 7,2  faint 4,6  blue-lit 6,8  accent-lit 11,0  ok 5,9  bad 5,6  warn 7,8  accent-ink 10,6
+ *   cinza-escuro  ink 13,6  muted 7,0  faint 4,6  blue-lit 6,6  accent-lit 10,6  ok 5,7  bad 5,4  warn 7,5  accent-ink 10,6
+ *   cinza-medio   ink 10,4  muted 6,1  faint 4,6  blue-lit 5,1  accent-lit 8,0  ok 4,6  bad 4,7  warn 5,8  accent-ink 10,3
+ *   rosa          ink 13,6  muted 7,0  faint 4,6  blue-lit 6,7  accent-lit 10,3  ok 5,8  bad 5,5  warn 7,6  accent-ink 9,9
+ *   vinho         ink 14,2  muted 7,2  faint 4,6  blue-lit 7,0  accent-lit 7,0  ok 6,0  bad 5,7  warn 8,0  accent-ink 5,8
+ *   roxo          ink 14,0  muted 7,0  faint 4,6  blue-lit 6,9  accent-lit 8,6  ok 6,0  bad 5,6  warn 7,9  accent-ink 7,6
+ *   synthwave     ink 13,3  muted 6,6  faint 4,6  blue-lit 6,6  accent-lit 6,1  ok 5,7  bad 5,4  warn 7,5  accent-ink 5,7
+ *   preto-roxo    ink 15,9  muted 8,1  faint 4,9  blue-lit 7,8  accent-lit 6,7  ok 6,8  bad 6,4  warn 8,9  accent-ink 4,7
+ *   cinza-claro   ink 13,2  muted 6,0  faint 4,6  blue-lit 5,4  accent-lit 5,0  ok 4,7  bad 4,7  warn 4,7  accent-ink 5,0
+ */
+html[data-tema="neon"] {
+  --ground: #0c1322;
+  --surface: #0d1526;
+  --raised: #121b30;
+  --line: #22304f;
+  --line-soft: #18233b;
+  --ink: #e4e6eb;
+  --muted: #a3aab8;
+  --faint: #7c8599;
+  --blue-lit: #6fa8dc;
+  --accent: #4ade80;
+  --accent-lit: #6ee7a0;
+  --accent-ink: #052e16;
+  --ok: #34d399;
+}
+html[data-tema="original"] {
+  --ground: #0f131a;
+  --surface: #11151c;
+  --raised: #161b24;
+  --line: #252e3d;
+  --line-soft: #1d232f;
+  --ink: #e5e7eb;
+  --muted: #a1a8b5;
+  --faint: #7b8493;
+  --blue-lit: #6fa8dc;
+  --accent: #4ade80;
+  --accent-lit: #6ee599;
+  --accent-ink: #1a1206;
+}
+html[data-tema="cinza-escuro"] {
+  --ground: #151515;
+  --surface: #171718;
+  --raised: #1d1e21;
+  --line: #303237;
+  --line-soft: #25272b;
+  --ink: #eae7e7;
+  --muted: #b0a5a5;
+  --faint: #928484;
+  --blue-lit: #6fa8dc;
+  --accent: #4ade80;
+  --accent-lit: #6ee599;
+  --accent-ink: #1a1206;
+}
+html[data-tema="cinza-medio"] {
+  --ground: #26282c;
+  --surface: #282a2f;
+  --raised: #2f3237;
+  --line: #42464d;
+  --line-soft: #373b41;
+  --ink: #e6e7ea;
+  --muted: #afb3bb;
+  --faint: #979ba6;
+  --blue-lit: #6fa8dc;
+  --accent: #5ad1e6;
+  --accent-lit: #7bdaeb;
+  --accent-ink: #1a1206;
+  --bad: #e67e72;
+  --ok: #48ac86;
+}
+html[data-tema="rosa"] {
+  --ground: #1c1319;
+  --surface: #1e141a;
+  --raised: #26191f;
+  --line: #3f2933;
+  --line-soft: #312028;
+  --ink: #ebe5e9;
+  --muted: #b5a1ae;
+  --faint: #967e8e;
+  --blue-lit: #6fa8dc;
+  --accent: #f4a7c6;
+  --accent-lit: #f6b9d1;
+  --accent-ink: #1a1206;
+}
+html[data-tema="vinho"] {
+  --ground: #1a0e12;
+  --surface: #1c1014;
+  --raised: #24141a;
+  --line: #3e232d;
+  --line-soft: #2f1a22;
+  --ink: #ebe5e7;
+  --muted: #b5a1a7;
+  --faint: #947c85;
+  --blue-lit: #6fa8dc;
+  --accent: #e8647f;
+  --accent-lit: #ed8399;
+  --accent-ink: #1a1206;
+}
+html[data-tema="roxo"] {
+  --ground: #130f1f;
+  --surface: #151123;
+  --raised: #1b1630;
+  --line: #2b234c;
+  --line-soft: #221c3c;
+  --ink: #e7e5eb;
+  --muted: #a6a1b5;
+  --faint: #857f97;
+  --blue-lit: #6fa8dc;
+  --accent: #b794f6;
+  --accent-lit: #c5a9f8;
+  --accent-ink: #1a1206;
+}
+html[data-tema="synthwave"] {
+  --ground: #1a1033;
+  --surface: #1c1138;
+  --raised: #241447;
+  --line: #341d67;
+  --line-soft: #2b1855;
+  --ink: #e7e5eb;
+  --muted: #a7a1b5;
+  --faint: #89849b;
+  --blue-lit: #6fa8dc;
+  --accent: #ff3cac;
+  --accent-lit: #ff63bd;
+  --accent-ink: #1a1206;
+}
+html[data-tema="preto-roxo"] {
+  --ground: #000000;
+  --surface: #030204;
+  --raised: #0b0910;
+  --line: #1d182a;
+  --line-soft: #130f1b;
+  --ink: #ebe5e5;
+  --muted: #b5a1a1;
+  --faint: #917878;
+  --blue-lit: #6fa8dc;
+  --accent: #a855f7;
+  --accent-lit: #b977f9;
+  --accent-ink: #1a1206;
+}
+html[data-tema="cinza-claro"] {
+  --ground: #e6e8ec;
+  --surface: #f4f5f7;
+  --raised: #dcdfe4;
+  --line: #c3c8d0;
+  --line-soft: #d3d7dd;
+  --ink: #16191f;
+  --muted: #4a515c;
+  --faint: #5b626d;
+  --blue: #105a95;
+  --blue-lit: #105a95;
+  --accent: #17803f;
+  --accent-lit: #126a34;
+  --accent-ink: #ffffff;
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, white);
+  --ok: #256c51;
+  --bad: #aa3b2b;
+  --warn: #805800;
+  --warn-ink: #ffffff;
+  --ok-ink: #ffffff;
+  --avatar-ink: #16191f;
+  color-scheme: light;
+}
+/* temas: fim */
+
+/* Destaque escolhido pela pessoa: o tom "legivel em texto" sai dele, mais claro
+   no escuro e mais escuro no claro. --accent e --accent-ink vem do script. */
+html[data-destaque] { --accent-lit: color-mix(in srgb, var(--accent) 75%, white); }
+html[data-destaque][data-tema="cinza-claro"] { --accent-lit: color-mix(in srgb, var(--accent) 60%, black); }
+
+/* "Reduzir animacoes" escolhido na aba Aparencia, alem do pedido do sistema. */
+html[data-movimento="reduzido"] *,
+html[data-movimento="reduzido"] *::before,
+html[data-movimento="reduzido"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+

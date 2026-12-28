@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // O ponto de encontro da FAY: serve o aplicativo do celular e repassa o que ele e os computadores trocam, sem poder ler.
+  "name": "fay-movel",
+  // A conta é a sua: com mais de uma no login, ponha aqui "account_id". CONTATO vai junto do aviso ao celular: ponha o endereço do seu Worker.
+  "vars": { "CONTATO": "" },
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-08-01",
+  "assets": { "directory": "../celular/dist", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*", "/ws/*"] },
+  "durable_objects": { "bindings": [{ "name": "PONTO", "class_name": "Ponto" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ponto"] }],
+  // Por endereço de quem chama, por minuto, antes de acordar o ponto (M14 da vistoria de 24/12/2026). O número é só um nome, único na conta.
+  "ratelimits": [{ "name": "FREIO", "namespace_id": "2712", "simple": { "limit": 90, "period": 60 } }],
+  "preview_urls": false,
+  "observability": { "enabled": false }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Anel da FAY</title>
+<style>
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+#anel { position: fixed; right: 12px; bottom: 12px; display: flex; align-items: center; opacity: 0; transform: translateY(20px) scale(.94); transition: opacity 200ms ease-in, transform 200ms ease-in; }
+#anel.visivel { opacity: 1; transform: none; transition: opacity 300ms cubic-bezier(.2,.8,.2,1), transform 300ms cubic-bezier(.2,.8,.2,1); }
+canvas { width: 168px; height: 168px; flex: none; }
+#legenda { position: relative; max-width: 300px; padding: 10px 14px; font: 14px/1.4 ui-sans-serif, system-ui, sans-serif; color: var(--ink); background: color-mix(in srgb, var(--ground) 90%, transparent); border: 1px solid var(--dono); border-right-width: 3px; }
+#legenda i { position: absolute; left: 0; top: 0; width: 100%; height: 4px; background: var(--dono); transform: scaleX(0); transform-origin: 0 0; }
+#legenda.com-dono b::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--dono); }
+#legenda b { display: block; font-size: 12px; color: var(--cor); }
+#legenda span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; overflow-wrap: anywhere; }
+#legenda span:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { #anel, #anel.visivel { transition: none; transform: none; } }
+</style>
+</head>
+<body><div id="anel"><div id="legenda"><i></i><b></b><span></span></div><canvas width="336" height="336"></canvas></div><script type="module" src="/src/anel-tela.ts"></script></body>
+</html>

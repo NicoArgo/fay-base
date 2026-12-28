@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+celular/dist/
+.wrangler/
+.env*
+.dev.vars
+backups/
+.venv/
+*.log
+.provas/
+__pycache__/

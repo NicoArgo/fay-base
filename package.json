@@ -1,0 +1,39 @@
+{
+  "name": "fay",
+  "productName": "FAY",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Central pessoal para comandar as sessões do Claude Code",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "build": "vite build web",
+    "tipos": "tsc -p web --noEmit && tsc -p celular --noEmit",
+    "teste": "node --test testes/*.test.mjs",
+    "provar": "npm run build && node tools/provar.mjs",
+    "bateria": "npm run tipos && npm run teste && npm run provar",
+    "instalar": "bash tools/instalar.sh",
+    "celular": "vite build celular",
+    "parear": "node tools/parear-celular.mjs"
+  },
+  "dependencies": {
+    "@xterm/addon-serialize": "0.14.0",
+    "@xterm/headless": "6.0.0",
+    "node-pty": "1.1.0",
+    "qrcode-generator": "2.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-web-links": "0.12.0",
+    "@xterm/xterm": "6.0.0",
+    "electron": "44.13.3",
+    "jsqr": "1.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.5"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "fay-ponto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cd .. && node tools/pode-publicar.mjs && npm run tipos && node --test testes/ponto.test.mjs testes/fio.test.mjs && npm run celular && cd ponto && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
