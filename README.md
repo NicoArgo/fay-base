@@ -18,7 +18,7 @@ No Terminal, uma linha de cada vez. Se faltar algo, o instalador diz o comando e
 ```bash
 xcode-select --install          # ferramentas da Apple; pule se já tiver
 mkdir -p ~/github && cd ~/github
-git clone https://github.com/DONO-DO-REPOSITORIO/fay-base.git fay
+git clone https://github.com/NicoArgo/fay-base.git fay
 cd fay
 bash tools/instalar-mac.sh      # monta ~/Applications/FAY.app
 bash tools/instalar-voz.sh      # para ela ouvir e falar, uns 2 GB
